@@ -1,0 +1,11 @@
+version = 2
+
+[hasura]
+version = "v2.33.2"
+
+[postgres]
+version = "14"
+
+[auth]
+[auth.method.email_password]
+enabled = true

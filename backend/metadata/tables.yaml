@@ -1,0 +1,42 @@
+- table:
+    schema: public
+    name: todos
+  insert_permissions:
+    - role: user
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        set:
+          user_id: x-hasura-User-Id
+        columns:
+          - title
+          - is_completed
+  select_permissions:
+    - role: user
+      permission:
+        columns:
+          - id
+          - title
+          - is_completed
+          - created_at
+          - user_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+  update_permissions:
+    - role: user
+      permission:
+        columns:
+          - title
+          - is_completed
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check: null
+  delete_permissions:
+    - role: user
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
